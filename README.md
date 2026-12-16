@@ -71,3 +71,7 @@ Pick your own app name in `fly.toml`. Note that `.dockerignore` leaves `public/t
 | `tools/` | Art, sound and music generators |
 
 Tuning numbers (fuse time, zone timing, item odds) are in `CFG` and `SIZES` near the top of `game.js`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -1,7 +1,7 @@
 {
   "name": "breakroom-blast",
   "version": "0.1.0",
-  "private": true,
+  "license": "MIT",
   "description": "An original online bomber-style arena game for team game days",
   "main": "server.js",
   "scripts": {
