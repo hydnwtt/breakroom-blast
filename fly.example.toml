@@ -1,0 +1,22 @@
+# Fly.io settings for Breakroom Blast.
+# The app name must be unique across Fly; change it if `fly launch` says it is taken.
+app = "your-app-name"
+primary_region = "iad"   # pick the region closest to most of the team (fly platform regions)
+
+[build]
+
+[env]
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Rooms live in memory, so everyone must land on the same single machine:
+  # deploy with `fly deploy --ha=false` and keep `fly scale count 1`.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

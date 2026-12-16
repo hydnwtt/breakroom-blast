@@ -1,0 +1,8 @@
+.env
+node_modules
+originals
+art
+tools
+test
+.git
+public/team

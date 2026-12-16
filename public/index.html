@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakroom Blast</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<main id="title">
+  <h1 class="logo"><canvas id="logo" role="img" aria-label="Breakroom Blast"></canvas></h1>
+  <p class="tagline">Last one standing at the office wins</p>
+  <button id="pressStart" class="primary blink" type="button">Press start</button>
+  <p class="foot">Up to 8 players · Enter or click to begin</p>
+</main>
+
+<main id="join" class="screen" hidden>
+  <h1 class="bar" data-px="CHOOSE YOUR CHARACTER" data-s="3"></h1>
+  <div class="cols">
+    <section class="panel">
+      <div id="teamWrap" hidden>
+        <div id="team" class="team"></div>
+      </div>
+      <div class="row own">
+        <button id="avatarBtn" class="avatar-pick" type="button" title="Use your own photo"><span>Your<br>photo</span></button>
+        <input id="avatarFile" type="file" accept="image/*" hidden>
+        <p class="sub">Not on the list? Add a photo and play as a guest.</p>
+      </div>
+    </section>
+    <section class="panel me">
+      <div class="stagebox"><canvas id="preview" width="96" height="96"></canvas></div>
+      <label for="name">Name</label>
+      <input id="name" maxlength="16" autocomplete="off" placeholder="Name">
+      <label>Color</label>
+      <div id="colors" class="colors"></div>
+      <label for="room">Room code</label>
+      <input id="room" maxlength="8" autocomplete="off" placeholder="Blank = new room">
+      <button id="joinBtn" class="primary" type="button">Join room</button>
+      <p id="joinErr" class="err"></p>
+    </section>
+  </div>
+</main>
+
+<main id="lobby" class="screen" hidden>
+  <div class="bar roomline">
+    <h1><span data-px="ROOM" data-s="3"></span><span id="roomCode"></span></h1>
+    <div class="share">
+      <input id="shareLink" readonly aria-label="Invite link">
+      <button id="copyBtn" type="button">Copy invite link</button>
+    </div>
+  </div>
+  <div class="cols">
+    <section class="panel">
+      <h2 data-px="PLAYERS" data-s="2"></h2>
+      <ul id="playerList" class="slots"></ul>
+      <p id="lobbyNote" class="sub"></p>
+      <div id="hostControls" class="row" hidden>
+        <button id="addBot" type="button">Add bot</button>
+        <button id="removeBot" type="button">Remove bot</button>
+        <button id="startBtn" class="primary grow" type="button">Start round</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 data-px="SCOREBOARD" data-s="2"></h2>
+      <ol id="scoreboard" class="standings"></ol>
+      <div class="row scorefoot">
+        <p id="roundsNote" class="sub grow"></p>
+        <button id="resetScores" type="button" hidden>Reset scores</button>
+      </div>
+      <h2 data-px="MODE" data-s="2"></h2>
+      <div id="sizes" class="sizes">
+        <button type="button" data-size="normal"><b>8 players</b><span>Classic</span></button>
+        <button type="button" data-size="big"><b>16 players</b><span>Big floor, shrinking zone</span></button>
+      </div>
+      <p id="sizeBlurb" class="sub"></p>
+      <h2 data-px="STAGE" data-s="2"></h2>
+      <div id="maps" class="maps"></div>
+      <p id="mapBlurb" class="sub"></p>
+      <details>
+        <summary>How to play</summary>
+        <p class="help">Move with arrow keys or WASD. Drop a bomb with Space. M mutes the music. E or Shift sets off remote bombs, or punches the bomb in front of you if you have the glove. If you get knocked out, you haunt the outer wall as a ghost: move along it and press Space to lob bombs back in.</p>
+        <ul id="legend" class="legend"></ul>
+      </details>
+    </section>
+  </div>
+</main>
+
+<main id="game" hidden>
+  <div id="hud"><div id="chips"></div><div id="clock"></div></div>
+  <div id="stage">
+    <canvas id="canvas"></canvas>
+    <div id="banner" hidden></div>
+    <div id="results" class="panel" hidden>
+      <div id="resTitle"></div>
+      <div class="stagebox"><canvas id="winSprite" width="96" height="96"></canvas></div>
+      <div id="resName"></div>
+      <ol id="standings" class="standings"></ol>
+      <p class="sub">Back to the lobby in a moment…</p>
+    </div>
+  </div>
+</main>
+
+<button id="musicBtn" type="button" hidden>Music: on</button>
+<div id="toast" hidden></div>
+<script src="client.js"></script>
+</body>
+</html>

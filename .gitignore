@@ -1,0 +1,16 @@
+# secrets and local files
+.env
+node_modules/
+.DS_Store
+.claude/
+fly.toml
+
+# private source material: team photos and the art generated from them
+originals/
+art/
+public/team/*
+!public/team/.gitkeep
+
+# characters built from real people stay out of the repo; the robot ships as the example
+public/chars/*
+!public/chars/robot/
